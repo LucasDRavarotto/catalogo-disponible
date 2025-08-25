@@ -12,19 +12,19 @@ async function obtenerCotizacionCripto() {
     }
 }
 
-// Objeto con los datos de tus productos
-const productos = [
-    { id: "s25u", modelo: "Galaxy S25 Ultra", usdt: 1250, estado: "nuevo" },
-    { id: "s25", modelo: "Galaxy S25", usdt: 850, estado: "nuevo" },
-    { id: "a56", modelo: "Galaxy A56", usdt: 490, estado: "nuevo" },
-    { id: "a55", modelo: "Galaxy A55", usdt: 440, estado: "nuevo" },
-    { id: "a36", modelo: "Galaxy A36", usdt: 355, estado: "nuevo" },
-    { id: "a16", modelo: "Galaxy A16", usdt: 200, estado: "nuevo" },
-    { id: "a54", modelo: "Galaxy A54", usdt: 330, estado: "usado" },
-    { id: "s23u", modelo: "Galaxy S23 Ultra", usdt: 580, estado: "usado" },
-];
+// Función para obtener los productos desde un archivo JSON
+async function obtenerProductos() {
+    try {
+        const respuesta = await fetch("productos.json");
+        const productos = await respuesta.json();
+        return productos;
+    } catch (error) {
+        console.error("Error al obtener los productos:", error);
+        return [];
+    }
+}
 
-// Objeto con los costos de financiamiento
+// Objeto con los costos de financiamiento de Mercado Pago (valores actualizados con IVA)
 const costosFinanciacion = {
     '2': 12.0032,
     '3': 15.5485,
@@ -43,7 +43,7 @@ async function actualizarPrecios() {
     tablaNuevosBody.innerHTML = '<tr><td colspan="4">Cargando productos...</td></tr>';
     tablaUsadosBody.innerHTML = '<tr><td colspan="4">Cargando productos...</td></tr>';
 
-    const cotizacion = await obtenerCotizacionCripto();
+    const [cotizacion, productos] = await Promise.all([obtenerCotizacionCripto(), obtenerProductos()]);
 
     if (!cotizacion) {
         elementoValorUSDT.innerHTML = `<div class="alert-error">❌ No se pudo conectar para cotizar el Dólar Cripto.</div>`;
@@ -71,7 +71,7 @@ async function actualizarPrecios() {
 
         const filaHTML = `
             <tr>
-                <td>${producto.modelo}</td>
+                <td>${producto.modelo} (${producto.almacenamiento})</td>
                 <td>${producto.usdt}</td>
                 <td id="${producto.id}-ars">${precioARSFormateado}</td>
                 <td>
@@ -89,7 +89,6 @@ async function actualizarPrecios() {
         }
     }
 
-    // Agregamos los event listeners después de que las tablas se hayan cargado
     document.querySelectorAll('.calculate-btn').forEach(button => {
         button.addEventListener('click', (event) => {
             const productId = event.currentTarget.getAttribute('data-product-id');
