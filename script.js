@@ -16,11 +16,10 @@ async function obtenerCotizacionCripto() {
     }
 }
 
-// Lista de archivos de datos a cargar
 const dataSources = [
-    { title: "Samsung", filename: "samsung.json" },
-    { title: "Xiaomi", filename: "xiaomi.json" },
-    { title: "Apple Watch", filename: "applewatch.json" }
+    { title: "Samsung", filename: "Samsung.json" },
+    { title: "Xiaomi", filename: "Xiaomi.json" },
+    { title: "Apple Watch", filename: "AppleWatch.json" }
 ];
 
 // Función para obtener los productos desde un archivo JSON
