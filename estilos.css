@@ -5,20 +5,21 @@
  */
 
 :root {
-  --color-navy: #000080;
-  --color-dark-navy: #00005d;
-  --color-light-navy: #1a1a9e;
-
-  --color-primary-blue: #0d47a1;
-  --color-light-blue: #e3f2fd;
-  --color-accent-blue: #448aff;
-
-  --color-light-gray: #f0f4f8;
+  /* Paleta Bitono */
+  --color-black: #121212;
+  --color-dark-gray: #333333;
+  --color-mid-gray: #777777;
+  --color-light-gray: #f0f0f0;
   --color-white: #ffffff;
-  --color-dark-text: #333;
 
+  /* Acentos para elementos interactivos */
+  --color-accent: var(--color-dark-gray);
+
+  /* Sombras y bordes */
   --shadow-light: rgba(0, 0, 0, 0.1);
+  --shadow-dark: rgba(255, 255, 255, 0.1);
   --border-light: #e0e0e0;
+  --border-dark: #444444;
 
   --transition-time: 0.3s ease-in-out;
 }
@@ -31,8 +32,8 @@
 
 body {
     font-family: 'Work Sans', sans-serif;
-    background-color: var(--color-light-gray);
-    color: var(--color-dark-text);
+    background-color: var(--color-white);
+    color: var(--color-black);
     transition: background-color var(--transition-time), color var(--transition-time);
 }
 
@@ -54,7 +55,7 @@ main header {
 main.container {
     border-radius: 24px;
     overflow: hidden;
-    background-color: var(--color-white);
+    background-color: var(--color-light-gray);
     box-shadow: 0 4px 10px var(--shadow-light);
     padding: 20px;
 }
@@ -87,7 +88,7 @@ main.container {
     border-radius: 9999px;
     padding: 8px 16px;
     font-size: 1.1em;
-    background-color: var(--color-navy);
+    background-color: var(--color-dark-gray);
     color: var(--color-white);
     display: flex;
     align-items: center;
@@ -99,8 +100,8 @@ main.container {
 }
 
 .section-title {
-    color: var(--color-primary-blue);
-    border-bottom: 2px solid var(--color-accent-blue);
+    color: var(--color-black);
+    border-bottom: 2px solid var(--color-mid-gray);
     font-size: 1.5em;
     font-weight: bold;
     padding-bottom: 8px;
@@ -121,7 +122,7 @@ table.responsive.card {
 }
 
 thead th {
-    background-color: var(--color-dark-navy);
+    background-color: var(--color-dark-gray);
     color: var(--color-white);
     font-weight: 500;
     padding: 12px 16px;
@@ -137,18 +138,20 @@ thead th:last-child {
 }
 
 tbody tr:hover {
-    background-color: #f0f4f8;
-    color: var(--color-dark-text);
+    background-color: var(--color-light-gray);
+    color: var(--color-black);
 }
 
 td:last-child {
-    color: var(--color-primary-blue);
+    color: var(--color-mid-gray);
     font-weight: 700;
 }
 
 .button.small {
     padding: 6px 12px;
     font-size: 0.85em;
+    background-color: var(--color-dark-gray);
+    color: var(--color-white);
 }
 
 /*
@@ -158,8 +161,8 @@ td:last-child {
  */
 
 #valor-usdt {
-    background-color: var(--color-light-blue);
-    color: var(--color-primary-blue);
+    background-color: var(--color-light-gray);
+    color: var(--color-black);
     border-radius: 16px;
     padding: 12px;
     font-size: 1.1em;
@@ -184,25 +187,25 @@ td:last-child {
     z-index: 1000;
     align-items: center;
     justify-content: center;
-    overflow: auto; /* Permite scroll si el contenido es muy largo en pantallas pequeñas */
+    overflow: auto;
 }
 
 #cuotas-seccion {
     background-color: var(--color-white);
     padding: 24px;
     border-radius: 12px;
-    max-width: 800px; /* Ancho máximo para pantallas de escritorio */
-    max-height: 90vh; /* Altura máxima, dejando espacio para el navegador */
-    overflow-y: auto; /* Permite scroll dentro del modal si el contenido excede la altura */
-    position: relative; /* Para posicionar el botón de cierre */
-    margin: 20px; /* Espacio alrededor del modal */
+    max-width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    margin: 20px;
 }
 
 #cuotas-seccion h3 {
-    margin-top: 0; /* Reducir el margen superior del título */
+    margin-top: 0;
     margin-bottom: 20px;
     text-align: center;
-    color: var(--color-dark-navy);
+    color: var(--color-black);
 }
 
 #cuotas-seccion #close-modal {
@@ -215,7 +218,7 @@ td:last-child {
 #cuotas-container {
     padding: 16px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Distribución más flexible */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 16px;
 }
 
@@ -227,11 +230,11 @@ td:last-child {
     text-align: center;
     border-radius: 12px;
     box-shadow: 0 4px 8px var(--shadow-light);
-    padding: 15px; /* Añadir un poco de padding interno a las tarjetas */
+    padding: 15px;
 }
 
 #cuotas-container .card .h6 {
-    margin-top: 0; /* Reducir el margen superior del subtítulo */
+    margin-top: 0;
     margin-bottom: 8px;
     font-size: 1.1em;
     font-weight: bold;
@@ -251,45 +254,55 @@ td:last-child {
 
 @media (prefers-color-scheme: dark) {
     body {
-        background-color: var(--color-dark-navy);
+        background-color: var(--color-black);
         color: var(--color-white);
     }
 
     main.container {
-        background-color: var(--color-navy);
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        background-color: var(--color-dark-gray);
+        box-shadow: 0 4px 10px var(--shadow-dark);
     }
 
     .grid > div {
-        background-color: var(--color-light-navy);
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        background-color: var(--color-black);
+        box-shadow: 0 2px 4px rgba(255, 255, 255, 0.1);
+    }
+
+    .badge.primary {
+        background-color: var(--color-light-gray);
+        color: var(--color-black);
     }
 
     .section-title {
-        color: var(--color-light-blue);
-        border-bottom: 2px solid var(--color-accent-blue);
+        color: var(--color-white);
+        border-bottom: 2px solid var(--color-white);
     }
 
     #valor-usdt {
-        background-color: var(--color-light-blue);
-        color: var(--color-dark-navy);
+        background-color: var(--color-dark-gray);
+        color: var(--color-white);
     }
 
     thead th {
-        background-color: var(--color-dark-navy);
+        background-color: var(--color-dark-gray);
     }
 
     tbody tr:hover {
-        background-color: rgba(255, 255, 255, 0.1);
+        background-color: var(--color-mid-gray);
         color: var(--color-white);
     }
 
     td:last-child {
-        color: var(--color-accent-blue);
+        color: var(--color-white);
     }
-    
+
+    .button.small {
+        background-color: var(--color-white);
+        color: var(--color-black);
+    }
+
     #cuotas-seccion {
-        background-color: var(--color-light-navy);
+        background-color: var(--color-dark-gray);
         color: var(--color-white);
     }
 }

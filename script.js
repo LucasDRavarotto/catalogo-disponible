@@ -1,6 +1,10 @@
+// script.js
+
 // =========================
-// Cotización USDT → ARS
+// Cotización USDT → ARS y Cálculo de Cuotas
 // =========================
+
+// Función asíncrona para obtener la cotización del Dólar Cripto
 async function obtenerCotizacionCripto() {
     try {
         const respuesta = await fetch("https://dolarapi.com/v1/dolares/cripto");
@@ -31,24 +35,22 @@ async function obtenerProductos(filename) {
     }
 }
 
-// Objeto con los costos de financiamiento de Mercado Pago (valores actualizados)
+// Objeto con los costos de financiamiento (valores aproximados de CFT para la mayoría de las tarjetas)
+// La clave es el número de cuotas y el valor es el porcentaje de recargo.
 const costosFinanciacion = {
-    '2': 12.0032,
-    '3': 15.5485,
-    '6': 25.4826,
-    '9': 35.8402,
-    '12': 43.5479
+    '1': 0,      // 1 cuota sin interés
+    '2': 11.5,   // 11.5% de CFT
+    '3': 18.5,   // 18.5% de CFT
+    '6': 36.5,   // 36.5% de CFT
+    '9': 58.0,   // 58.0% de CFT
+    '12': 85.0   // 85.0% de CFT
 };
 
-// Función principal para actualizar precios y tablas
+// Función para actualizar todos los precios y el catálogo
 async function actualizarPrecios() {
-    const elementoValorUSDT = document.getElementById('valor-usdt');
-    const catalogoContainer = document.getElementById('catalogo-container');
-    
-    elementoValorUSDT.textContent = 'Dólar Cripto: ...';
-    catalogoContainer.innerHTML = '<p class="align-center">Cargando catálogo...</p>';
-
     const cotizacion = await obtenerCotizacionCripto();
+    const elementoValorUSDT = document.getElementById("valor-usdt");
+    const catalogoContainer = document.getElementById('catalogo-container');
 
     if (!cotizacion) {
         elementoValorUSDT.innerHTML = `<div class="alert-error">❌ No se pudo conectar para cotizar el Dólar Cripto.</div>`;
@@ -61,12 +63,11 @@ async function actualizarPrecios() {
         maximumFractionDigits: 2
     })}`;
 
-    catalogoContainer.innerHTML = ''; // Limpiamos el contenedor para empezar a generar el contenido
+    catalogoContainer.innerHTML = '';
 
-    // Itera sobre cada fuente de datos (Samsung, Xiaomi, etc.)
     for (const source of dataSources) {
         const productos = await obtenerProductos(source.filename);
-        if (productos.length === 0) continue; // Si no hay productos, salta a la siguiente fuente
+        if (productos.length === 0) continue; 
 
         let nuevosHTML = '';
         let usadosHTML = '';
@@ -100,7 +101,6 @@ async function actualizarPrecios() {
             }
         });
 
-        // Genera la sección completa de la marca
         let sectionHTML = `
             <div class="s12 m6 l6">
                 <div class="row section-header align-center">
@@ -119,14 +119,13 @@ async function actualizarPrecios() {
                                     <th>Cuotas</th>
                                 </tr>
                             </thead>
-                            <tbody id="${source.id}-nuevos-body">${nuevosHTML}</tbody>
+                            <tbody>${nuevosHTML}</tbody>
                         </table>
                     </div>
                 </div>
             </div>
             `;
         
-        // Si hay productos usados, crea una segunda tabla en la misma columna o en una nueva (depende del layout)
         if (usadosHTML) {
             sectionHTML += `
             <div class="s12 m6 l6">
@@ -146,7 +145,7 @@ async function actualizarPrecios() {
                                     <th>Cuotas</th>
                                 </tr>
                             </thead>
-                            <tbody id="${source.id}-usados-body">${usadosHTML}</tbody>
+                            <tbody>${usadosHTML}</tbody>
                         </table>
                     </div>
                 </div>
@@ -157,8 +156,6 @@ async function actualizarPrecios() {
         catalogoContainer.innerHTML += sectionHTML;
     }
 
-
-    // Agregamos los event listeners después de que todas las tablas se hayan cargado
     document.querySelectorAll('.calculate-btn').forEach(button => {
         button.addEventListener('click', (event) => {
             const productId = event.currentTarget.getAttribute('data-product-id');
@@ -181,9 +178,10 @@ function calcularCuotas(productoId) {
         cuotasBackdrop.style.display = 'flex';
         return;
     }
-
+    
     let htmlCuotas = '';
     
+    // Generamos el HTML usando los valores del objeto costosFinanciacion
     for (const cuotas in costosFinanciacion) {
         const porcentajeRecargo = costosFinanciacion[cuotas];
         const recargo = precioBase * (porcentajeRecargo / 100);
