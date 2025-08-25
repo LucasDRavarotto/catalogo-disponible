@@ -11,6 +11,7 @@ const app = express();
 // Middleware (para que Express pueda entender JSON y evitar problemas de CORS)
 app.use(cors());
 app.use(express.json());
+app.use(express.static('.'));
 
 // URL de conexión a tu base de datos de MongoDB Atlas
 // ¡IMPORTANTE!: Reemplaza <tu_url_de_conexion> con la URL que te da MongoDB Atlas

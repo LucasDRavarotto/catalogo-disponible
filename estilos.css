@@ -1,13 +1,39 @@
 /*
  * ----------------------------------------------------
+ * PALETA DE COLORES Y VARIABLES
+ * ----------------------------------------------------
+ */
+
+:root {
+  --color-navy: #000080;
+  --color-dark-navy: #00005d;
+  --color-light-navy: #1a1a9e;
+
+  --color-primary-blue: #0d47a1;
+  --color-light-blue: #e3f2fd;
+  --color-accent-blue: #448aff;
+
+  --color-light-gray: #f0f4f8;
+  --color-white: #ffffff;
+  --color-dark-text: #333;
+
+  --shadow-light: rgba(0, 0, 0, 0.1);
+  --border-light: #e0e0e0;
+
+  --transition-time: 0.3s ease-in-out;
+}
+
+/*
+ * ----------------------------------------------------
  * ESTILOS BASE Y TIPOGRAFÍA
  * ----------------------------------------------------
  */
 
 body {
     font-family: 'Work Sans', sans-serif;
-    background-color: #f5f7fa; /* Fondo gris claro */
-    color: #333; /* Texto oscuro */
+    background-color: var(--color-light-gray);
+    color: var(--color-dark-text);
+    transition: background-color var(--transition-time), color var(--transition-time);
 }
 
 h2, h3 {
@@ -28,15 +54,15 @@ main header {
 main.container {
     border-radius: 24px;
     overflow: hidden;
-    background-color: #ffffff; /* Fondo blanco */
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background-color: var(--color-white);
+    box-shadow: 0 4px 10px var(--shadow-light);
     padding: 20px;
 }
 
 .grid > div {
-    border-radius: 8px; /* Un radio un poco menor */
-    background-color: var(--bs-white);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    background-color: var(--color-white);
+    box-shadow: 0 2px 4px var(--shadow-light);
     padding: 15px;
 }
 
@@ -53,17 +79,28 @@ main.container {
 .section-header {
     margin-top: 30px;
     margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
 }
 
 .badge.primary {
-    border-radius: 9999px; /* Efecto de "píldora" */
+    border-radius: 9999px;
     padding: 8px 16px;
     font-size: 1.1em;
+    background-color: var(--color-navy);
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.badge h6 {
+  margin: 0;
 }
 
 .section-title {
-    color: #0d47a1;
-    border-bottom: 2px solid #1565c0;
+    color: var(--color-primary-blue);
+    border-bottom: 2px solid var(--color-accent-blue);
     font-size: 1.5em;
     font-weight: bold;
     padding-bottom: 8px;
@@ -79,13 +116,13 @@ main.container {
 table.responsive.card {
     border-radius: 12px;
     overflow: hidden;
-    border: 1px solid var(--outline-variant);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--border-light);
+    box-shadow: 0 4px 8px var(--shadow-light);
 }
 
 thead th {
-    background-color: var(--primary);
-    color: white;
+    background-color: var(--color-dark-navy);
+    color: var(--color-white);
     font-weight: 500;
     padding: 12px 16px;
     text-align: left;
@@ -100,13 +137,12 @@ thead th:last-child {
 }
 
 tbody tr:hover {
-    background-color: #f0f4f8; /* Un color único y consistente al pasar el mouse */
-    color: #333; /* Aseguramos que el texto sea visible */
+    background-color: #f0f4f8;
+    color: var(--color-dark-text);
 }
 
-/* Estilo para los precios en pesos para que se destaquen */
 td:last-child {
-    color: #a6c8e3;
+    color: var(--color-primary-blue);
     font-weight: 700;
 }
 
@@ -122,13 +158,13 @@ td:last-child {
  */
 
 #valor-usdt {
-    background-color: #e3f2fd;
-    color: #0d47a1;
+    background-color: var(--color-light-blue);
+    color: var(--color-primary-blue);
     border-radius: 16px;
     padding: 12px;
     font-size: 1.1em;
-    font-weight: bold; /* Corregimos el valor a 'bold' */
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-weight: bold;
+    box-shadow: 0 2px 4px var(--shadow-light);
 }
 
 /*
@@ -144,7 +180,7 @@ td:last-child {
     width: 100%;
     height: 100%;
     background-color: rgba(0, 0, 0, 0.7);
-    display: none;
+    display: none; /* Asegúrate de que esto esté así */
     z-index: 1000;
     align-items: center;
     justify-content: center;
@@ -152,7 +188,7 @@ td:last-child {
 
 #cuotas-seccion {
     display: block !important;
-    background-color: var(--surface-container);
+    background-color: var(--color-white);
     padding: 24px;
     border-radius: 12px;
     max-width: 90%;
@@ -161,6 +197,7 @@ td:last-child {
 #cuotas-seccion h3 {
     margin-top: 20px;
     text-align: center;
+    color: var(--color-dark-navy);
 }
 
 #cuotas-seccion .button.circle {
@@ -168,10 +205,6 @@ td:last-child {
     top: 10px;
     right: 10px;
     z-index: 1001;
-}
-
-.modal-backdrop #cuotas-seccion {
-    display: block;
 }
 
 #cuotas-container {
@@ -186,7 +219,7 @@ td:last-child {
     align-items: center;
     text-align: center;
     border-radius: 12px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 8px var(--shadow-light);
 }
 
 #cuotas-container .card .h6 {
@@ -209,26 +242,45 @@ td:last-child {
 
 @media (prefers-color-scheme: dark) {
     body {
-        background-color: #121820;
-        color: #e8eaed;
+        background-color: var(--color-dark-navy);
+        color: var(--color-white);
     }
 
     main.container {
-        background-color: #1f2530;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        background-color: var(--color-navy);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .grid > div {
+        background-color: var(--color-light-navy);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
     }
 
     .section-title {
-        color: #a6c8e3;
-        border-bottom: 2px solid #5d7e9e;
+        color: var(--color-light-blue);
+        border-bottom: 2px solid var(--color-accent-blue);
     }
 
     #valor-usdt {
-        background-color: #8ab4f8;
-        color: #1f2530;
+        background-color: var(--color-light-blue);
+        color: var(--color-dark-navy);
+    }
+
+    thead th {
+        background-color: var(--color-dark-navy);
     }
 
     tbody tr:hover {
-        background-color: #2a313b;
+        background-color: rgba(255, 255, 255, 0.1);
+        color: var(--color-white);
+    }
+
+    td:last-child {
+        color: var(--color-accent-blue);
+    }
+    
+    #cuotas-seccion {
+        background-color: var(--color-light-navy);
+        color: var(--color-white);
     }
 }

@@ -1,95 +1,112 @@
-// Función asíncrona para obtener la cotización del Dólar Cripto
+// =========================
+// Cotización USDT → ARS
+// =========================
 async function obtenerCotizacionCripto() {
     try {
         const respuesta = await fetch("https://dolarapi.com/v1/dolares/cripto");
         const datos = await respuesta.json();
-        // La API de Dolarapi.com devuelve la cotización de venta en 'venta'
-        return datos.venta; 
+        return datos.venta;
     } catch (error) {
         console.error("Error al obtener la cotización del Dólar Cripto:", error);
         return null;
     }
 }
 
-// Función para actualizar todos los precios en la tabla
-async function actualizarPrecios() {
-    const cotizacion = await obtenerCotizacionCripto();
-    const elementoValorUSDT = document.getElementById("valor-usdt");
+// Objeto con los datos de tus productos
+const productos = [
+    { id: "s25u", modelo: "Galaxy S25 Ultra", usdt: 1250, estado: "nuevo" },
+    { id: "s25", modelo: "Galaxy S25", usdt: 850, estado: "nuevo" },
+    { id: "a56", modelo: "Galaxy A56", usdt: 490, estado: "nuevo" },
+    { id: "a55", modelo: "Galaxy A55", usdt: 440, estado: "nuevo" },
+    { id: "a36", modelo: "Galaxy A36", usdt: 355, estado: "nuevo" },
+    { id: "a16", modelo: "Galaxy A16", usdt: 200, estado: "nuevo" },
+    { id: "a54", modelo: "Galaxy A54", usdt: 330, estado: "usado" },
+    { id: "s23u", modelo: "Galaxy S23 Ultra", usdt: 580, estado: "usado" },
+];
 
-    // Si no se pudo obtener la cotización, mostramos un error
+// Objeto con los costos de financiamiento
+const costosFinanciacion = {
+    '2': 12.0032,
+    '3': 15.5485,
+    '6': 25.4826,
+    '9': 35.8402,
+    '12': 43.5479
+};
+
+// Función principal para actualizar precios y tablas
+async function actualizarPrecios() {
+    const elementoValorUSDT = document.getElementById('valor-usdt');
+    const tablaNuevosBody = document.getElementById('tabla-nuevos-body');
+    const tablaUsadosBody = document.getElementById('tabla-usados-body');
+
+    elementoValorUSDT.textContent = 'Dólar Cripto: ...';
+    tablaNuevosBody.innerHTML = '<tr><td colspan="4">Cargando productos...</td></tr>';
+    tablaUsadosBody.innerHTML = '<tr><td colspan="4">Cargando productos...</td></tr>';
+
+    const cotizacion = await obtenerCotizacionCripto();
+
     if (!cotizacion) {
-        elementoValorUSDT.textContent = "USDT: Error de conexión";
-        // Recorremos los IDs de los precios para mostrar el error en la tabla también
-        const precios = {
-            s25u: 1250, s25: 850, a56: 490, a55: 440, a36: 355, a16: 200,
-            a54: 330, s23u: 580
-        };
-        for (const id in precios) {
-            const elemento = document.getElementById(id);
-            if (elemento) {
-                elemento.textContent = "Error de conexión";
-            }
-        }
+        elementoValorUSDT.innerHTML = `<div class="alert-error">❌ No se pudo conectar para cotizar el Dólar Cripto.</div>`;
+        tablaNuevosBody.innerHTML = '';
+        tablaUsadosBody.innerHTML = '';
         return;
     }
 
-    // Actualizamos el valor del Dólar Cripto en la página
-    elementoValorUSDT.textContent = `Dólar Cripto: AR$ ${cotizacion.toLocaleString("es-AR", {
+    elementoValorUSDT.textContent = `Dólar Cripto: AR$ ${cotizacion.toLocaleString('es-AR', {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
     })}`;
 
-    // Objeto con los precios en USDT de tus equipos
-    const precios = {
-        s25u: 1250, s25: 850, a56: 490, a55: 440, a36: 355, a16: 200,
-        a54: 330, s23u: 580
-    };
+    tablaNuevosBody.innerHTML = '';
+    tablaUsadosBody.innerHTML = '';
 
-    // Recorremos el objeto de precios y actualizamos cada elemento
-    for (const [id, usdt] of Object.entries(precios)) {
-        const precioFinal = (usdt * cotizacion).toLocaleString("es-AR", {
-            style: "currency",
-            currency: "ARS",
+    for (const producto of productos) {
+        const ars = producto.usdt * cotizacion;
+        const precioARSFormateado = ars.toLocaleString('es-AR', {
+            style: 'currency',
+            currency: 'ARS',
             minimumFractionDigits: 2,
             maximumFractionDigits: 2
         });
 
-        const elemento = document.getElementById(id);
-        if (elemento) {
-            elemento.textContent = precioFinal;
+        const filaHTML = `
+            <tr>
+                <td>${producto.modelo}</td>
+                <td>${producto.usdt}</td>
+                <td id="${producto.id}-ars">${precioARSFormateado}</td>
+                <td>
+                    <button class="button small calculate-btn" data-product-id="${producto.id}-ars">
+                        <i class="material-icons">paid</i> Cuotas
+                    </button>
+                </td>
+            </tr>
+        `;
+
+        if (producto.estado === 'nuevo') {
+            tablaNuevosBody.innerHTML += filaHTML;
+        } else if (producto.estado === 'usado') {
+            tablaUsadosBody.innerHTML += filaHTML;
         }
     }
+
+    // Agregamos los event listeners después de que las tablas se hayan cargado
+    document.querySelectorAll('.calculate-btn').forEach(button => {
+        button.addEventListener('click', (event) => {
+            const productId = event.currentTarget.getAttribute('data-product-id');
+            calcularCuotas(productId);
+        });
+    });
 }
-
-// Inicializamos la actualización de precios cuando la página carga
-document.addEventListener("DOMContentLoaded", actualizarPrecios);
-
-// Configuramos una actualización automática cada 5 minutos
-setInterval(actualizarPrecios, 300000); // 300000 milisegundos = 5 minutos
-
-// Objeto con los costos de financiamiento de Mercado Pago
-// *** IMPORTANTE: DEBES ACTUALIZAR ESTOS VALORES CON LOS DE TU CUENTA ***
-
-const costosFinanciacion = {
-    '2': 12.0032, // Este es el valor que calculamos (9.92% + 21% de IVA)
-    '3': 15.5485, // Ejemplo: 15.0% de recargo por 3 cuotas
-    '6': 25.4826, // Ejemplo: 25.0% de recargo por 6 cuotas
-    '9': 35.8402, // Ejemplo: 35.0% de recargo por 9 cuotas
-    '12': 43.5479 // Ejemplo: 45.0% de recargo por 12 cuotas
-};
 
 // Función para calcular y mostrar las cuotas
 function calcularCuotas(productoId) {
     const precioEnPesosTexto = document.getElementById(productoId).textContent;
     const precioBase = parseFloat(precioEnPesosTexto.replace('$', '').replace(/\./g, '').replace(',', '.'));
     
-    // Ahora solo necesitamos el backdrop y el contenedor
     const cuotasBackdrop = document.getElementById('cuotas-backdrop');
     const cuotasContainer = document.getElementById('cuotas-container');
 
-    // 1. Limpiamos el contenedor
     cuotasContainer.innerHTML = '';
-
     if (isNaN(precioBase)) {
         cuotasContainer.innerHTML = `<p class="padding">Error: No se pudo obtener el precio del producto.</p>`;
         cuotasBackdrop.style.display = 'flex';
@@ -98,7 +115,6 @@ function calcularCuotas(productoId) {
 
     let htmlCuotas = '';
     
-    // 2. Generamos el HTML
     for (const cuotas in costosFinanciacion) {
         const porcentajeRecargo = costosFinanciacion[cuotas];
         const recargo = precioBase * (porcentajeRecargo / 100);
@@ -116,12 +132,22 @@ function calcularCuotas(productoId) {
         `;
     }
 
-    // 3. Insertamos el HTML y mostramos el backdrop
     cuotasContainer.innerHTML = htmlCuotas;
     cuotasBackdrop.style.display = 'flex';
 }
 
-// *** Esta función debe ir FUERA de la función 'calcularCuotas' ***
+// Función para cerrar el modal
 function ocultarCuotas() {
     document.getElementById('cuotas-backdrop').style.display = 'none';
 }
+
+// Event listeners para la página y el modal
+document.addEventListener('DOMContentLoaded', actualizarPrecios);
+setInterval(actualizarPrecios, 300000); // Actualiza cada 5 minutos
+
+document.getElementById('cuotas-backdrop').addEventListener('click', (event) => {
+    if (event.target.id === 'cuotas-backdrop') {
+        ocultarCuotas();
+    }
+});
+document.getElementById('close-modal').addEventListener('click', ocultarCuotas);
