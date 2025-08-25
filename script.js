@@ -12,19 +12,26 @@ async function obtenerCotizacionCripto() {
     }
 }
 
+// Lista de archivos de datos a cargar
+const dataSources = [
+    { title: "Samsung", filename: "Samsung.json" },
+    { title: "Xiaomi", filename: "Xiaomi.json" },
+    { title: "Apple Watch", filename: "AppleWatch.json" }
+];
+
 // Función para obtener los productos desde un archivo JSON
-async function obtenerProductos() {
+async function obtenerProductos(filename) {
     try {
-        const respuesta = await fetch("productos.json");
+        const respuesta = await fetch(filename);
         const productos = await respuesta.json();
         return productos;
     } catch (error) {
-        console.error("Error al obtener los productos:", error);
+        console.error(`Error al obtener los productos de ${filename}:`, error);
         return [];
     }
 }
 
-// Objeto con los costos de financiamiento de Mercado Pago (valores actualizados con IVA)
+// Objeto con los costos de financiamiento de Mercado Pago (valores actualizados)
 const costosFinanciacion = {
     '2': 12.0032,
     '3': 15.5485,
@@ -36,19 +43,16 @@ const costosFinanciacion = {
 // Función principal para actualizar precios y tablas
 async function actualizarPrecios() {
     const elementoValorUSDT = document.getElementById('valor-usdt');
-    const tablaNuevosBody = document.getElementById('tabla-nuevos-body');
-    const tablaUsadosBody = document.getElementById('tabla-usados-body');
-
+    const catalogoContainer = document.getElementById('catalogo-container');
+    
     elementoValorUSDT.textContent = 'Dólar Cripto: ...';
-    tablaNuevosBody.innerHTML = '<tr><td colspan="4">Cargando productos...</td></tr>';
-    tablaUsadosBody.innerHTML = '<tr><td colspan="4">Cargando productos...</td></tr>';
+    catalogoContainer.innerHTML = '<p class="align-center">Cargando catálogo...</p>';
 
-    const [cotizacion, productos] = await Promise.all([obtenerCotizacionCripto(), obtenerProductos()]);
+    const cotizacion = await obtenerCotizacionCripto();
 
     if (!cotizacion) {
         elementoValorUSDT.innerHTML = `<div class="alert-error">❌ No se pudo conectar para cotizar el Dólar Cripto.</div>`;
-        tablaNuevosBody.innerHTML = '';
-        tablaUsadosBody.innerHTML = '';
+        catalogoContainer.innerHTML = '';
         return;
     }
 
@@ -57,38 +61,104 @@ async function actualizarPrecios() {
         maximumFractionDigits: 2
     })}`;
 
-    tablaNuevosBody.innerHTML = '';
-    tablaUsadosBody.innerHTML = '';
+    catalogoContainer.innerHTML = ''; // Limpiamos el contenedor para empezar a generar el contenido
 
-    for (const producto of productos) {
-        const ars = producto.usdt * cotizacion;
-        const precioARSFormateado = ars.toLocaleString('es-AR', {
-            style: 'currency',
-            currency: 'ARS',
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
+    // Itera sobre cada fuente de datos (Samsung, Xiaomi, etc.)
+    for (const source of dataSources) {
+        const productos = await obtenerProductos(source.filename);
+        if (productos.length === 0) continue; // Si no hay productos, salta a la siguiente fuente
+
+        let nuevosHTML = '';
+        let usadosHTML = '';
+        
+        productos.forEach(producto => {
+            const ars = producto.usdt * cotizacion;
+            const precioARSFormateado = ars.toLocaleString('es-AR', {
+                style: 'currency',
+                currency: 'ARS',
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+
+            const filaHTML = `
+                <tr>
+                    <td>${producto.modelo} (${producto.almacenamiento})</td>
+                    <td>${producto.usdt}</td>
+                    <td id="${producto.id}-ars">${precioARSFormateado}</td>
+                    <td>
+                        <button class="button small calculate-btn" data-product-id="${producto.id}-ars">
+                            <i class="material-icons">paid</i> Cuotas
+                        </button>
+                    </td>
+                </tr>
+            `;
+
+            if (producto.estado === 'nuevo') {
+                nuevosHTML += filaHTML;
+            } else if (producto.estado === 'usado') {
+                usadosHTML += filaHTML;
+            }
         });
 
-        const filaHTML = `
-            <tr>
-                <td>${producto.modelo} (${producto.almacenamiento})</td>
-                <td>${producto.usdt}</td>
-                <td id="${producto.id}-ars">${precioARSFormateado}</td>
-                <td>
-                    <button class="button small calculate-btn" data-product-id="${producto.id}-ars">
-                        <i class="material-icons">paid</i> Cuotas
-                    </button>
-                </td>
-            </tr>
-        `;
-
-        if (producto.estado === 'nuevo') {
-            tablaNuevosBody.innerHTML += filaHTML;
-        } else if (producto.estado === 'usado') {
-            tablaUsadosBody.innerHTML += filaHTML;
+        // Genera la sección completa de la marca
+        let sectionHTML = `
+            <div class="s12 m6 l6">
+                <div class="row section-header align-center">
+                    <div class="badge primary">
+                        <h6>${source.title} - Nuevos</h6>
+                    </div>
+                </div>
+                <div class="scroll">
+                    <div class="table-container">
+                        <table class="responsive card">
+                            <thead>
+                                <tr>
+                                    <th>Modelo</th>
+                                    <th>Precio (USDT)</th>
+                                    <th>Precio en ARS</th>
+                                    <th>Cuotas</th>
+                                </tr>
+                            </thead>
+                            <tbody id="${source.id}-nuevos-body">${nuevosHTML}</tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            `;
+        
+        // Si hay productos usados, crea una segunda tabla en la misma columna o en una nueva (depende del layout)
+        if (usadosHTML) {
+            sectionHTML += `
+            <div class="s12 m6 l6">
+                <div class="row section-header align-center">
+                    <div class="badge primary">
+                        <h6>${source.title} - Usados</h6>
+                    </div>
+                </div>
+                <div class="scroll">
+                    <div class="table-container">
+                        <table class="responsive card">
+                            <thead>
+                                <tr>
+                                    <th>Modelo</th>
+                                    <th>Precio (USDT)</th>
+                                    <th>Precio en ARS</th>
+                                    <th>Cuotas</th>
+                                </tr>
+                            </thead>
+                            <tbody id="${source.id}-usados-body">${usadosHTML}</tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            `;
         }
+        
+        catalogoContainer.innerHTML += sectionHTML;
     }
 
+
+    // Agregamos los event listeners después de que todas las tablas se hayan cargado
     document.querySelectorAll('.calculate-btn').forEach(button => {
         button.addEventListener('click', (event) => {
             const productId = event.currentTarget.getAttribute('data-product-id');

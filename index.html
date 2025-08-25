@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Catálogo Samsung - De Re Tech</title>
+    <title>Catálogo - De Re Tech</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,61 +19,12 @@
 
     <main class="container">
         <header class="padding">
-            <h2 class="align-center"><i class="material-icons">phone_android</i> Catálogo Samsung - Cotización</h2>
+            <h2 class="align-center"><i class="material-icons">phone_android</i> Catálogo - Cotización</h2>
             <p id="valor-usdt" class="align-center" style="margin-bottom: 20px;">Dólar Cripto: —</p>
         </header>
 
-        <div class="grid">
-            <div class="s12 m6 l6">
-                <div class="row section-header align-center">
-                    <div class="badge primary">
-                        <i class="material-icons">new_releases</i>
-                        <h6>Nuevos</h6>
-                    </div>
-                </div>
-                <div class="scroll">
-                    <div class="table-container">
-                        <table class="responsive card">
-                            <thead>
-                                <tr>
-                                    <th>Modelo</th>
-                                    <th>Precio (USDT)</th>
-                                    <th>Precio en ARS</th>
-                                    <th>Cuotas</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tabla-nuevos-body">
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+        <div id="catalogo-container" class="grid responsive">
             </div>
-
-            <div class="s12 m6 l6">
-                <div class="row section-header align-center">
-                    <div class="badge primary">
-                        <i class="material-icons">recycling</i>
-                        <h6>Usados</h6>
-                    </div>
-                </div>
-                <div class="scroll">
-                    <div class="table-container">
-                        <table class="responsive card">
-                            <thead>
-                                <tr>
-                                    <th>Modelo</th>
-                                    <th>Precio (USDT)</th>
-                                    <th>Precio en ARS</th>
-                                    <th>Cuotas</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tabla-usados-body">
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
     </main>
     
     <div id="cuotas-backdrop" class="modal-backdrop">

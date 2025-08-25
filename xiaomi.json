@@ -1,0 +1,37 @@
+[
+  {
+    "id": "note14pro",
+    "modelo": "Note 14 Pro",
+    "usdt": 330,
+    "estado": "nuevo",
+    "almacenamiento": "256GB/8RAM"
+  },
+  {
+    "id": "note14pro-plus",
+    "modelo": "Note 14 Pro +",
+    "usdt": 400,
+    "estado": "nuevo",
+    "almacenamiento": "256GB/8RAM"
+  },
+  {
+    "id": "note12s",
+    "modelo": "Note 12 S",
+    "usdt": 270,
+    "estado": "nuevo",
+    "almacenamiento": "256GB/8RAM"
+  },
+  {
+    "id": "pocox7pro",
+    "modelo": "Poco X7 Pro",
+    "usdt": 430,
+    "estado": "nuevo",
+    "almacenamiento": "512GB/12RAM"
+  },
+  {
+    "id": "x5",
+    "modelo": "X5",
+    "usdt": 250,
+    "estado": "nuevo",
+    "almacenamiento": "128GB/6RAM"
+  }
+]
