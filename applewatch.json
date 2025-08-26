@@ -1,0 +1,16 @@
+[
+  {
+    "id": "watch10",
+    "modelo": "Watch 10",
+    "usdt": 500,
+    "estado": "nuevo",
+    "almacenamiento": "46 mm"
+  },
+  {
+    "id": "watchse",
+    "modelo": "Watch SE",
+    "usdt": 350,
+    "estado": "nuevo",
+    "almacenamiento": "44 mm"
+  }
+]

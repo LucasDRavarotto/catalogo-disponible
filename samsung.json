@@ -1,0 +1,58 @@
+[
+  {
+    "id": "s25u",
+    "modelo": "Galaxy S25 Ultra",
+    "usdt": 1250,
+    "estado": "nuevo",
+    "almacenamiento": "512GB/12RAM"
+  },
+  {
+    "id": "s25",
+    "modelo": "Galaxy S25",
+    "usdt": 850,
+    "estado": "nuevo",
+    "almacenamiento": "256GB/12RAM"
+  },
+  {
+    "id": "a56",
+    "modelo": "Galaxy A56",
+    "usdt": 490,
+    "estado": "nuevo",
+    "almacenamiento": "256GB/6RAM"
+  },
+  {
+    "id": "a55",
+    "modelo": "Galaxy A55",
+    "usdt": 440,
+    "estado": "nuevo",
+    "almacenamiento": "256GB/6RAM"
+  },
+  {
+    "id": "a36",
+    "modelo": "Galaxy A36",
+    "usdt": 355,
+    "estado": "nuevo",
+    "almacenamiento": "128GB/6RAM"
+  },
+  {
+    "id": "a16",
+    "modelo": "Galaxy A16",
+    "usdt": 200,
+    "estado": "nuevo",
+    "almacenamiento": "64GB/4RAM"
+  },
+  {
+    "id": "a05",
+    "modelo": "Galaxy A05",
+    "usdt": 135,
+    "estado": "nuevo",
+    "almacenamiento": "64GB/4RAM"
+  },
+  {
+    "id": "a54",
+    "modelo": "Galaxy A54",
+    "usdt": 330,
+    "estado": "usado",
+    "almacenamiento": "256GB/6RAM"
+  }
+]
